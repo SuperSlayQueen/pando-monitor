@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import gzip
 import io
+import json
 import os
 import shutil
 import sqlite3
@@ -12,6 +13,30 @@ from pathlib import Path
 
 MAX_IMPORT_BYTES = 50 * 1024 * 1024
 ROOT = Path(__file__).resolve().parent
+IMPORT_KEYS = {
+    "BOT_TOKEN", "TARGET_CHAT_ID", "ADMIN_CHAT_ID", "ADMIN_IDS",
+    "TELEGRAM_API_ID", "TELEGRAM_API_HASH", "TELEGRAM_SESSION_STRING",
+    "SOURCE_MODE", "SOURCE_LOOKBACK_HOURS", "SOURCE_POLL_INTERVAL",
+    "SOURCE_REQUEST_INTERVAL", "AI_CLASSIFICATION_ENABLED", "TIMEZONE",
+    "PANDO_DATA_DIR", "PANDO_DATABASE_IMPORT", "GRAPHIC_DESIGN_TOPIC_ID",
+    "INFOGRAPHIC_TOPIC_ID", "BRANDING_TOPIC_ID", "PRESENTATION_TOPIC_ID", "AI_TOPIC_ID",
+}
+
+
+def import_configuration(encoded: str, environ=None) -> None:
+    environ = os.environ if environ is None else environ
+    with gzip.GzipFile(fileobj=io.BytesIO(base64.b64decode(encoded, validate=True))) as source:
+        payload = source.read(1024 * 1024 + 1)
+    if len(payload) > 1024 * 1024:
+        raise ValueError("Configuration import is too large")
+    values = json.loads(payload)
+    if not isinstance(values, dict) or set(values) - IMPORT_KEYS:
+        raise ValueError("Unknown configuration keys")
+    if any(not isinstance(value, str) for value in values.values()):
+        raise ValueError("Configuration values must be strings")
+    for key, value in values.items():
+        # Explicit settings in the hosting dashboard override imported settings.
+        environ.setdefault(key, value)
 
 
 def prepare_state(data_dir: Path, seed_config: Path, encoded_database: str | None) -> None:
@@ -42,8 +67,11 @@ def prepare_state(data_dir: Path, seed_config: Path, encoded_database: str | Non
 
 
 def main() -> int:
-    data_dir = Path(os.environ.get("PANDO_DATA_DIR", "/data/pando")).resolve()
     try:
+        configuration = os.environ.pop("PANDO_CONFIG_IMPORT", None)
+        if configuration:
+            import_configuration(configuration)
+        data_dir = Path(os.environ.get("PANDO_DATA_DIR", "/data/pando")).resolve()
         prepare_state(data_dir, ROOT / "app/config/channels.yaml", os.environ.get("PANDO_DATABASE_IMPORT"))
     except Exception as exc:
         # Do not log encoded data or exceptions containing credential values.

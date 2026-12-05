@@ -70,7 +70,11 @@ def prepare() -> Path:
     result.chmod(0o600)
     for name, value in values.items():
         set_key(str(result), name, value)
+    combined = destination / "botdepo-config.txt"
+    combined.write_text(base64.b64encode(gzip.compress(json.dumps(values).encode("utf-8"))).decode("ascii"), encoding="ascii")
+    combined.chmod(0o600)
     print("Prepared private configuration: " + str(result))
+    print("Single protected variable PANDO_CONFIG_IMPORT: " + str(combined))
     print("Variable names: " + ", ".join(values))
     print("Compressed database import bytes: " + str(len(payload)))
     return result
