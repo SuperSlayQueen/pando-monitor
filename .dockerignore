@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv
+venv
+data
+backups
+deployment
+__pycache__
+.pytest_cache
+.git
+*.session*
+*.sqlite*

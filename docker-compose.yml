@@ -1,0 +1,27 @@
+services:
+  bot:
+    build: .
+    container_name: leadjam-bot
+    # Автозапуск после падения приложения И после перезагрузки VPS.
+    # Ручной `docker compose up` после reboot не требуется.
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Мастер setup.py сохраняет настройки на хосте, а не во временном контейнере.
+      - ./.env:/app/.env
+      # Данные переживают пересборку образа и перезапуск контейнера.
+      - ./data:/app/data
+      # Список источников правится на сервере без пересборки образа.
+      - ./app/config:/app/app/config
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/leadjam.sqlite
+      - TELEGRAM_SESSION=/app/data/reader
+      - HEALTH_FILE=/app/data/heartbeat
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+

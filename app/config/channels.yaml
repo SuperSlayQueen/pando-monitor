@@ -1,0 +1,203 @@
+# Источники Pando: 20 проверенных публичных каналов по дизайну и AI.
+# Проверено 05.12.2026. Чтение аккаунтом, без вступления в каналы.
+# categories — подсказки: окончательное решение принимает классификатор.
+
+channels:
+- username: '@design_vacancy'
+  title: Вакансии для дизайнеров
+  enabled: true
+  channel_id: -1001863271520
+  priority: 1
+  categories:
+  - graphic_design
+  - branding
+  - infographic
+  note: Доступ проверен 05.12.2026 через Telegram API.
+- username: '@designwork_vacansii'
+  title: ВАКАНСИИ ДЛЯ ДИЗАЙНЕРА | РАБОТА
+  enabled: true
+  channel_id: -1001503608727
+  priority: 2
+  categories:
+  - graphic_design
+  - branding
+  note: Доступ проверен 05.12.2026 через Telegram API.
+- username: '@design_crate'
+  title: Дизайн Карьера - вакансии и заказы для дизайнеров
+  enabled: true
+  channel_id: -1002080389574
+  priority: 3
+  categories:
+  - graphic_design
+  note: Доступ проверен 05.12.2026 через Telegram API.
+- username: '@dsgn_vacancies'
+  title: Заказы для дизайнеров | Вакансии
+  enabled: true
+  channel_id: -1001984946712
+  priority: 2
+  categories:
+  - graphic_design
+  - branding
+  - infographic
+  note: Доступ проверен 05.12.2026 через Telegram API.
+- username: '@designer_vacancies'
+  title: Вакансии для дизайнеров
+  enabled: true
+  channel_id: -1001964574584
+  priority: 3
+  categories:
+  - graphic_design
+  note: Доступ проверен 05.12.2026 через Telegram API.
+- username: '@zakaz_design'
+  title: ЗАКАЗЫ НА ДИЗАЙН | ДИЗАЙНЕРЫ | ВАКАНСИИ
+  enabled: true
+  channel_id: -1001373050413
+  priority: 1
+  categories:
+  - graphic_design
+  - infographic
+  - branding
+  note: Доступ проверен 05.12.2026 через Telegram API.
+- username: '@zakazi_designers'
+  title: Заказы для дизайнеров
+  enabled: true
+  channel_id: -1002200628415
+  priority: 1
+  categories:
+  - graphic_design
+  - infographic
+  note: Доступ проверен 05.12.2026 через Telegram API.
+- username: '@designhunters'
+  title: Design Hunters
+  enabled: true
+  channel_id: -1001090349566
+  priority: 2
+  categories: &id001
+  - graphic_design
+  - branding
+  - infographic
+  - presentation
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    79.6K.'
+- username: '@designbirzha'
+  title: Дизайн-биржа 💵
+  enabled: true
+  channel_id: -1001182767324
+  priority: 2
+  categories: *id001
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    51.6K.'
+- username: '@jobaem'
+  title: Jobaem | Заказы дизайнерам
+  enabled: true
+  channel_id: -1002213753164
+  priority: 1
+  categories:
+  - graphic_design
+  - branding
+  - infographic
+  - presentation
+  - ai
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    7.54K.'
+- username: '@designer_ru_work'
+  title: 'designer.ru: клиенты каждый день'
+  enabled: true
+  channel_id: -1001257927154
+  priority: 2
+  categories: *id001
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    23.4K.'
+- username: '@workindesign'
+  title: Work for Designers
+  enabled: true
+  channel_id: -1001282874987
+  priority: 3
+  categories:
+  - graphic_design
+  - branding
+  - infographic
+  - presentation
+  - ai
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    14.1K.'
+- username: '@normfreelance'
+  title: Норм фриланс
+  enabled: true
+  channel_id: -1002104165036
+  priority: 2
+  categories:
+  - graphic_design
+  - branding
+  - infographic
+  - presentation
+  - ai
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    7.44K.'
+- username: '@fordesigner'
+  title: Job for Designers
+  enabled: true
+  channel_id: -1001277300882
+  priority: 3
+  categories: *id001
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    25.4K.'
+- username: '@freelancetaverna'
+  title: Фриланс Таверна Official | Вакансии Удаленная работа
+  enabled: true
+  channel_id: -1001799919407
+  priority: 2
+  categories:
+  - graphic_design
+  - branding
+  - infographic
+  - presentation
+  - ai
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    32.2K.'
+- username: '@aivacancychannel'
+  title: ИИ Вакансии
+  enabled: true
+  channel_id: -1003072774797
+  priority: 1
+  categories:
+  - ai
+  - infographic
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    9.34K.'
+- username: '@neirosetiwork'
+  title: Нейросети ИИ AI | вакансии
+  enabled: true
+  channel_id: -1002749847479
+  priority: 1
+  categories:
+  - ai
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    14.1K.'
+- username: '@neiro_ai_vacancy'
+  title: 'Вакансии: AI, ИИ, Нейросети'
+  enabled: true
+  channel_id: -1002181882654
+  priority: 1
+  categories:
+  - ai
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    13K.'
+- username: '@cgaifreelance'
+  title: AI CG Freelance
+  enabled: true
+  channel_id: -1002303135232
+  priority: 1
+  categories:
+  - ai
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    6.38K.'
+- username: '@itjobs_nocode'
+  title: Вайб-кодинг | No Code
+  enabled: true
+  channel_id: -1001780531805
+  priority: 2
+  categories:
+  - ai
+  note: 'Доступ проверен 05.12.2026 через Telegram API. Аудитория публичной страницы:
+    9.46K.'
