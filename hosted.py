@@ -23,6 +23,24 @@ IMPORT_KEYS = {
 }
 
 
+def consume_configuration(environ=None) -> None:
+    environ = os.environ if environ is None else environ
+    encoded = environ.get("PANDO_CONFIG_IMPORT")
+    parts = {key for key in environ if key.startswith("PANDO_CONFIG_IMPORT_")}
+    if parts:
+        count = int(environ.get("PANDO_CONFIG_IMPORT_PARTS", "0"))
+        if not 1 <= count <= 100:
+            raise ValueError("Configuration parts are incomplete")
+        expected = {f"PANDO_CONFIG_IMPORT_{i:03d}" for i in range(1, count + 1)}
+        if parts != expected | {"PANDO_CONFIG_IMPORT_PARTS"}:
+            raise ValueError("Configuration parts are incomplete")
+        encoded = "".join(environ[key] for key in sorted(expected))
+    if encoded:
+        import_configuration(encoded, environ)
+    for key in parts | {"PANDO_CONFIG_IMPORT"}:
+        environ.pop(key, None)
+
+
 def import_configuration(encoded: str, environ=None) -> None:
     environ = os.environ if environ is None else environ
     with gzip.GzipFile(fileobj=io.BytesIO(base64.b64decode(encoded, validate=True))) as source:
@@ -68,9 +86,7 @@ def prepare_state(data_dir: Path, seed_config: Path, encoded_database: str | Non
 
 def main() -> int:
     try:
-        configuration = os.environ.pop("PANDO_CONFIG_IMPORT", None)
-        if configuration:
-            import_configuration(configuration)
+        consume_configuration()
         data_dir = Path(os.environ.get("PANDO_DATA_DIR", "/data/pando")).resolve()
         prepare_state(data_dir, ROOT / "app/config/channels.yaml", os.environ.get("PANDO_DATABASE_IMPORT"))
     except Exception as exc:
